@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADCC 2026 brackets</title>
+<meta name="claude:search" content="Full tournament brackets and results for the 2026 ADCC Submission Fighting World Championship in Kraków. Pick a weight class to see every match from the round of 16 to the final, with seeds, winners and how each match was won, plus the podiums and the superfight. Looks like a sports results bracket with a dark scoreboard header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#111113);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#141416,#f1efec);--mut:light-dark(#6a6870,#9c99a3);--line:light-dark(#d6d2cc,#34343b);--red:#d7263d;--gold:#d4a72c;--silver:#a7adb5;--bronze:#b8743d;--hd:#141416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.yrs{display:flex;gap:2px;overflow-x:auto;padding:10px 0 0}.yrs a{flex:none;color:#9c99a3;text-decoration:none;font:700 16px "Barlow Condensed",sans-serif;padding:8px 10px;min-height:40px;display:flex;align-items:center;border-radius:4px}.yrs a:hover{background:#24242a;color:#fff}.yrs a[aria-current]{background:var(--red);color:#fff}.yrs a.home{color:#f5f3f0}header{padding-top:0!important}header h1{margin-top:18px}.pn{display:flex;justify-content:space-between;padding:20px 0 0;font-weight:600}.pn a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hd);color:#f5f3f0;padding:28px 0 0;border-bottom:6px solid var(--red)}
+header h1{font-size:clamp(34px,6vw,54px);font-weight:800}
+header p{margin:6px 0 0;color:#b9b6bf;max-width:70ch}
+.champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:#2c2c33;margin-top:22px;border-top:1px solid #2c2c33}
+.champs button{background:var(--hd);color:#f5f3f0;border:0;text-align:left;padding:12px 14px;min-height:44px}
+.champs button:hover,.champs button[aria-pressed=true]{background:#24242a}
+.champs button[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--red)}
+.champs small{display:block;color:#9c99a3;font-size:13px}
+.champs b{font-family:"Barlow Condensed";font-size:20px;font-weight:700;display:block}
+</style>
+<header>
+  <div class="wrap"><nav class="yrs" aria-label="Editions"><a class="home" href="index.html">All editions</a><a href="adcc-1998.html">1998</a><a href="adcc-1999.html">1999</a><a href="adcc-2000.html">2000</a><a href="adcc-2001.html">2001</a><a href="adcc-2003.html">2003</a><a href="adcc-2005.html">2005</a><a href="adcc-2007.html">2007</a><a href="adcc-2009.html">2009</a><a href="adcc-2011.html">2011</a><a href="adcc-2013.html">2013</a><a href="adcc-2015.html">2015</a><a href="adcc-2017.html">2017</a><a href="adcc-2019.html">2019</a><a href="adcc-2022.html">2022</a><a href="adcc-2024.html">2024</a><a href="adcc-2026.html" aria-current=page>2026</a></nav></div>
+  <div class="wrap">
+    <h1>ADCC 2026 World Championship</h1>
+    <p>Tauron Arena, Kraków, Poland · 12–13 September 2026. Felipe Pena took the absolute; Luke Griffith, Kennedy Maciel and Pawel Jaworski won their divisions as the 3, 13 and 9 seeds.</p>
+  </div>
+  <div class="wrap"><nav class="champs" id="tabs" aria-label="Divisions"></nav></div>
+</header>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;padding:26px 0 14px}
+.top h2{font-size:clamp(32px,5vw,46px);font-weight:800}
+.pod{display:flex;flex-wrap:wrap;gap:10px}
+.pod div{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+.pod i{width:14px;height:14px;border-radius:50%;flex:none}
+.note{color:var(--mut);font-size:13.5px;margin:0 0 10px;max-width:90ch}
+</style>
+<main class="wrap">
+  <div class="top"><h2 id="dname"></h2><div class="pod" id="pod"></div></div>
+  <p class="note" id="dnote"></p>
+
+<style>
+.bk{display:flex;gap:26px;padding:8px 2px 26px;min-width:max-content}
+.col{display:flex;flex-direction:column;width:232px}
+.col h3{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:8px;letter-spacing:.02em}
+.ms{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:12px}
+.m{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:14px}
+.col:not(:last-child) .m::after{content:"";position:absolute;right:-14px;top:50%;width:13px;border-top:2px solid var(--line)}
+.col:not(:first-child) .ms>.m::before{content:"";position:absolute;left:-14px;top:50%;width:13px;border-top:2px solid var(--line)}
+.r{display:flex;gap:8px;padding:6px 10px;align-items:baseline}
+.r+.r{border-top:1px solid var(--line)}
+.r em{font-style:normal;color:var(--mut);font-size:12.5px;width:18px;text-align:right;flex:none}
+.r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w span{font-weight:600}
+.w{box-shadow:inset 3px 0 0 var(--red)}
+.l{color:var(--mut)}
+.how{font-size:12.5px;color:var(--mut);padding:4px 10px 6px;border-top:1px dashed var(--line)}
+.fin{border-color:var(--gold);border-width:2px}
+.lab{font-size:12.5px;font-weight:600;color:var(--mut);margin:0 0 4px}
+.fbox{display:flex;flex-direction:column;justify-content:center;flex:1;gap:20px}
+.fbox .m::before{display:none}
+</style>
+  <div class="scroll" id="bkwrap"><div class="bk" id="bk"></div></div>
+</main>
+
+<style>
+.sf{background:var(--hd);color:#f5f3f0;margin-top:10px;padding:28px 0}
+.sf h2{font-size:30px;font-weight:800}
+.sf p{margin:6px 0 0;color:#c9c6ce}
+.sf b{color:#fff}
+.med{padding:30px 0 10px}
+.med h2{font-size:30px;font-weight:800;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td:first-child{font-weight:600}
+footer{color:var(--mut);font-size:13px;padding:18px 0 40px}
+footer a{color:inherit}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mut);font-weight:500}.stack td:empty{display:none}}
+</style>
+<section class="sf"><div class="wrap">
+  <h2>Superfight</h2>
+  <p><b>Yuri Simoes</b> def. Kaynan Duarte · submission, 22:26</p>
+</div></section>
+
+<section class="med wrap">
+  <h2>All podiums</h2>
+  <table class="stack" id="medt"><thead><tr><th>Division</th><th>Gold</th><th>Silver</th><th>Bronze</th></tr></thead><tbody></tbody></table>
+  <div class="pn"><a href="adcc-2024.html">← ADCC 2024</a><span></span></div>
+</section>
+
+<footer class="wrap">
+  Results compiled from <a href="https://www.flograppling.com/articles/16172111-adcc-2026-brackets-results-schedule-how-to-watch">FloGrappling</a>, cross-checked with <a href="https://bjjdoc.com/2026/09/10/adcc-2026-day-1-live-updates-bjj-results-and-video-highlights/">BJJ Doc</a> and <a href="https://digitsu.com/events/2026-adcc-world-championship">Digitsu</a>. Seeds in brackets. Points scores as reported (0-0 means won on advantage/penalties after a scoreless match).
+</footer>
+
+<script>
+{
+// match: "seed|name|seed|name|method"  winner first
+const D=[
+{id:"m66",n:"Men −66 kg",short:"−66 kg",
+ note:"Dorian Olivarez and Bekzat Kapashov were both disqualified in their opening match; Owen Jones (lost R16 to Anraku) re-entered in that slot. Sources disagree on how the final ended: FloGrappling lists a submission, Digitsu a referee decision, both at 28:41 of overtime.",
+ r:[["1|Diego Pato|16|Jakub Wiklacz|Sub 7:00","9|Gianni Grippo|8|Felipe Machado|Pts 3-0","5|Fabricio Andrey|12|David Santos|Sub 6:00","13|Kennedy Maciel|4|Kamil Wilk|Pts 10-0","14|Ryoma Anraku|3|Owen Jones|Ref decision","6|Gavin Corbe|11|Nikodem Mikuliszyn|Ref decision","x|Dorian Olivarez|x|Bekzat Kapashov|Double DQ — no winner","15|Dominic Mejia|2|Yigit Hanay|Pts 7-0"],
+ ["1|Diego Pato|9|Gianni Grippo|Pts 6-0","13|Kennedy Maciel|5|Fabricio Andrey|Ref decision","6|Gavin Corbe|14|Ryoma Anraku|Sub 7:10","15|Dominic Mejia|3|Owen Jones|Pts 3-0 (Jones re-entered)"],
+ ["13|Kennedy Maciel|1|Diego Pato|Ref decision","6|Gavin Corbe|15|Dominic Mejia|Sub 6:58"]],
+ f:"13|Kennedy Maciel|6|Gavin Corbe|28:41 in OT (see note)",b:"1|Diego Pato|15|Dominic Mejia|Forfeit"},
+{id:"m77",n:"Men −77 kg",short:"−77 kg",
+ r:[["1|Vagner Rocha|16|Michael Sainz|Pts 0-0","8|Magomed Dzharbaev|9|Alexandre De Jesus|Pts 3-0","5|Elijah Dorsey|12|Mateusz Gamrot|Sub 8:51","13|Mateusz Szczecinski|4|Julio Martins|Sub 14:30","3|PJ Barch|14|Kaya Rudolph|Pts 2-0","11|Tommy Langaker|6|Taylor Pearman|Pts 3-0","7|Dante Leon|10|Nikolay Vetrov|Sub 9:41","2|Jacob Bornemann|15|Oliver Taza|Pts 3-0"],
+ ["8|Magomed Dzharbaev|1|Vagner Rocha|Ref decision","13|Mateusz Szczecinski|5|Elijah Dorsey|Pts 0-0","3|PJ Barch|11|Tommy Langaker|Pts 8-0","2|Jacob Bornemann|7|Dante Leon|Ref decision"],
+ ["8|Magomed Dzharbaev|13|Mateusz Szczecinski|Pts 2-0","3|PJ Barch|2|Jacob Bornemann|Pts 9-0"]],
+ f:"8|Magomed Dzharbaev|3|PJ Barch|Ref decision",b:"13|Mateusz Szczecinski|2|Jacob Bornemann|Pts 0-0"},
+{id:"m88",n:"Men −88 kg",short:"−88 kg",
+ r:[["1|Felipe Costa|16|Mateusz Mazur|Sub 1:42","9|Pawel Jaworski|8|Roberto Frias|Sub 6:10","12|Lucas Kanard|5|Matheus Diniz|Pts 3-2","4|Gabriel Brod|13|Jon Blank|Pts 9-0","3|Chris Wojcik|14|Santeri Lillius|Sub 14:39","11|Jozef Chen|6|Franco Diaz|Pts 3-0","7|Marlon Tajik|10|Faris Ben-Lamkadem|Sub 14:42","2|Nathan Haddad|15|Gustavo Batista|Pts 3-0"],
+ ["9|Pawel Jaworski|1|Felipe Costa|Sub 3:55","4|Gabriel Brod|12|Lucas Kanard|Sub 8:43","11|Jozef Chen|3|Chris Wojcik|Pts 6-0","7|Marlon Tajik|2|Nathan Haddad|Sub 4:43"],
+ ["9|Pawel Jaworski|4|Gabriel Brod|Sub 5:34","7|Marlon Tajik|11|Jozef Chen|Pts 2-0"]],
+ f:"9|Pawel Jaworski|7|Marlon Tajik|Pts 0-0",b:"11|Jozef Chen|4|Gabriel Brod|Pts 13-0"},
+{id:"m99",n:"Men −99 kg",short:"−99 kg",
+ r:[["1|Kaynan Duarte|16|Nico Maglicic|Sub 5:26","9|Javier Zaruski|8|Vinicius Lessa|Sub 9:31","12|Daniel Schuardt|5|Michael Pixley|Sub 5:11","13|Eoghan O'Flanagan|4|Adam Wardzinski|Sub 6:13","3|Luke Griffith|14|Marcin Maciulewicz|Sub 1:47","11|Steffen Banta|6|Patrick Gaudio|Pts 5-0","7|Roberto Abreu|10|Eli Braz|Ref decision","2|Achilles Rocha|15|Declan Moody|Sub 9:45"],
+ ["1|Kaynan Duarte|9|Javier Zaruski|Sub 5:38","12|Daniel Schuardt|13|Eoghan O'Flanagan|Sub 8:18","3|Luke Griffith|11|Steffen Banta|Pts 0-0","2|Achilles Rocha|7|Roberto Abreu|Ref decision"],
+ ["1|Kaynan Duarte|12|Daniel Schuardt|Sub 8:52","3|Luke Griffith|2|Achilles Rocha|Pts 0-0"]],
+ f:"3|Luke Griffith|1|Kaynan Duarte|Sub 14:47",b:"12|Daniel Schuardt|2|Achilles Rocha|Sub 6:01"},
+{id:"p99",n:"Men +99 kg",short:"+99 kg",note:"Felipe Pena forfeited the bronze match after reaching the absolute final.",
+ r:[["1|Felipe Pena|16|Belal Etiabari|Sub 6:53","8|Nick Hartman|9|Haisam Rida|Ref decision","5|Josh Saunders|12|Francis Pana|Pts 5-0","13|Roosevelt Sousa|4|Brandon Reed|Sub 8:27","3|Daniel Manasoiu|14|Pedro Lucas|Sub 3:05","6|Mark Macqueen|11|Pouya Rahmani|Pts 2-0","7|Victor Hugo|10|Heikki Jussila|Sub 5:47","15|Ruslan Abdulaev|2|Tito John Carle|Sub 8:56"],
+ ["1|Felipe Pena|8|Nick Hartman|Sub 7:54","5|Josh Saunders|13|Roosevelt Sousa|Ref decision","6|Mark Macqueen|3|Daniel Manasoiu|Pts 3-0","7|Victor Hugo|15|Ruslan Abdulaev|Sub 5:38"],
+ ["5|Josh Saunders|1|Felipe Pena|Ref decision","7|Victor Hugo|6|Mark Macqueen|Sub 2:29"]],
+ f:"7|Victor Hugo|5|Josh Saunders|Sub 8:49 (shoulder lock)",b:"6|Mark Macqueen|1|Felipe Pena|Forfeit"},
+{id:"abs",n:"Men absolute",short:"Absolute",
+ r:[["1|Felipe Pena|16|Francis Pana|Sub 14:11","9|Eoghan O'Flanagan|8|Eli Braz|Ref decision","12|Elijah Dorsey|5|Daniel Manasoiu|Pts 2-0","13|Ruslan Abdulaev|4|Chris Wojcik|Ref decision","3|Marlon Tajik|14|Pouya Rahmani|Sub 2:57","11|Javier Zaruski|6|Nick Hartman|Pts 3-0","7|Roosevelt Sousa|10|Tommy Langaker|Sub 4:38","2|Felipe Costa|15|Steffen Banta|Ref decision"],
+ ["1|Felipe Pena|9|Eoghan O'Flanagan|Pts 3-0","13|Ruslan Abdulaev|12|Elijah Dorsey|Sub 7:05","3|Marlon Tajik|11|Javier Zaruski|Sub 1:13","7|Roosevelt Sousa|2|Felipe Costa|Sub 2:14"],
+ ["1|Felipe Pena|13|Ruslan Abdulaev|Sub 13:15","7|Roosevelt Sousa|3|Marlon Tajik|Sub 4:57"]],
+ f:"1|Felipe Pena|7|Roosevelt Sousa|Sub 10:03",b:"13|Ruslan Abdulaev|3|Marlon Tajik|Pts 6-0"},
+{id:"w55",n:"Women −55 kg",short:"W −55 kg",
+ r:[["1|Jasmine Rocha|8|Kanae Ikeda|Sub 6:53","5|Ana Mayordomo|4|Sheliah Lindsey|Pts 3-0","3|Mayssa Bastos|6|Valerie Hamilton|Sub 9:28","7|Ana Rodrigues|2|Janette Gloger|Ref decision"],
+ ["1|Jasmine Rocha|5|Ana Mayordomo|Sub 5:55 (armbar)","7|Ana Rodrigues|3|Mayssa Bastos|Pts 2-0"]],
+ f:"1|Jasmine Rocha|7|Ana Rodrigues|Sub 25:09 in OT (RNC)",b:"5|Ana Mayordomo|3|Mayssa Bastos|Sub 12:32"},
+{id:"w65",n:"Women −65 kg",short:"W −65 kg",
+ r:[["1|Ana Carolina Vieira|8|Nadia Frankland|Pts 2-0","4|Mo Black|5|Ane Svendsen|Ref decision","3|Sarah Galvão|6|Livia Barasine|Sub 6:05","2|Joslyn Molina|7|Injana Goodman|Pts 4-0"],
+ ["1|Ana Carolina Vieira|4|Mo Black|Pts 5-2","3|Sarah Galvão|2|Joslyn Molina|Pts 3-0"]],
+ f:"1|Ana Carolina Vieira|3|Sarah Galvão|Sub 32:29 in OT (RNC)",b:"2|Joslyn Molina|4|Mo Black|Pts 6-0"},
+{id:"wp65",n:"Women +65 kg",short:"W +65 kg",
+ r:[["1|Helena Crevar|8|Matilda Reid|Sub 9:11","4|Elizabeth Mitrovic|5|Nia Blackman|Pts 7-0","3|Anabel Lopez|6|Gabrieli Pessanha|Ref decision","7|Paige Ivette Clymer|2|Yara Soares|Sub 5:17"],
+ ["1|Helena Crevar|4|Elizabeth Mitrovic|Sub 5:19","3|Anabel Lopez|7|Paige Ivette Clymer|Pts 3-0"]],
+ f:"1|Helena Crevar|3|Anabel Lopez|Sub 6:04",b:"7|Paige Ivette Clymer|4|Elizabeth Mitrovic|Sub 1:52"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=s=>{const[a,b,c,d,e]=s.split("|");return{ws:a,w:b,ls:c,l:d,how:e}};
+const sd=s=>s==="x"?"":esc(s);
+const box=(s,cls="")=>{const m=P(s);const dq=m.ws==="x";
+ return `<div class="m ${cls}"><div class="r ${dq?"l":"w"}"><em>${sd(m.ws)}</em><span>${esc(m.w)}</span></div><div class="r l"><em>${sd(m.ls)}</em><span>${esc(m.l)}</span></div><div class="how">${esc(m.how)}</div></div>`};
+const names=["Round of 16","Quarterfinals","Semifinals"];
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=D.map(d=>`<button id="t-${d.id}" data-id="${d.id}" aria-pressed="false"><small>${esc(d.short)}</small><b>${esc(P(d.f).w)}</b></button>`).join("");
+function show(id){
+ const d=D.find(x=>x.id===id)||D[0];
+ for(const b of tabs.children)b.setAttribute("aria-pressed",b.dataset.id===d.id);
+ document.getElementById("dname").textContent=d.n;
+ const f=P(d.f),b=P(d.b);
+ document.getElementById("pod").innerHTML=[["var(--gold)",f.w],["var(--silver)",f.l],["var(--bronze)",b.w]].map(([c,n])=>`<div><i style="background:${c}"></i>${esc(n)}</div>`).join("");
+ document.getElementById("dnote").textContent=d.note||"";
+ const off=3-d.r.length;
+ document.getElementById("bk").innerHTML=d.r.map((rd,i)=>`<div class="col"><h3>${names[i+off]}</h3><div class="ms">${rd.map(s=>box(s)).join("")}</div></div>`).join("")+
+  `<div class="col"><h3>Medal matches</h3><div class="fbox"><div><p class="lab">Final</p>${box(d.f,"fin")}</div><div><p class="lab">Bronze</p>${box(d.b)}</div></div></div>`;
+ document.getElementById("bkwrap").scrollLeft=0;
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;location.hash=b.dataset.id});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+{const y=document.querySelector(".yrs [aria-current]");if(y)y.parentElement.scrollLeft=y.offsetLeft-y.parentElement.clientWidth/2;}
+document.querySelector("#medt tbody").innerHTML=D.map(d=>{const f=P(d.f),b=P(d.b);return `<tr><td>${esc(d.n)}</td><td>${esc(f.w)}</td><td>${esc(f.l)}</td><td>${esc(b.w)}</td></tr>`}).join("");
+}
+</script>
+</body>
+</html>

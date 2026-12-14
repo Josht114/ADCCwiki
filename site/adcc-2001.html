@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADCC 2001 brackets</title>
+<meta name="claude:search" content="Tournament brackets and results for the 2001 ADCC Submission Fighting World Championship. Pick a division to see every recorded match from the early rounds to the final, with winners and how each match was won, plus the podiums and superfight. Looks like a sports results bracket with a dark scoreboard header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#111113);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#141416,#f1efec);--mut:light-dark(#6a6870,#9c99a3);--line:light-dark(#d6d2cc,#34343b);--red:#d7263d;--gold:#d4a72c;--silver:#a7adb5;--bronze:#b8743d;--hd:#141416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.yrs{display:flex;gap:2px;overflow-x:auto;padding:10px 0 0;scrollbar-width:thin}
+.yrs a{flex:none;color:#9c99a3;text-decoration:none;font:700 16px "Barlow Condensed",sans-serif;padding:8px 10px;min-height:40px;display:flex;align-items:center;border-radius:4px}
+.yrs a:hover{background:#24242a;color:#fff}
+.yrs a[aria-current]{background:var(--red);color:#fff}
+.yrs a.home{color:#f5f3f0}
+header{background:var(--hd);color:#f5f3f0;padding:0;border-bottom:6px solid var(--red)}
+header h1{font-size:clamp(34px,6vw,54px);font-weight:800;margin-top:18px}
+header p{margin:6px 0 0;color:#b9b6bf;max-width:75ch}
+.champs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:#2c2c33;margin-top:22px;border-top:1px solid #2c2c33}
+.champs button{background:var(--hd);color:#f5f3f0;border:0;text-align:left;padding:12px 14px;min-height:44px}
+.champs button:hover,.champs button[aria-pressed=true]{background:#24242a}
+.champs button[aria-pressed=true]{box-shadow:inset 0 -4px 0 var(--red)}
+.champs small{display:block;color:#9c99a3;font-size:13px}
+.champs b{font-family:"Barlow Condensed";font-size:20px;font-weight:700;display:block}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;padding:26px 0 14px}
+.top h2{font-size:clamp(32px,5vw,46px);font-weight:800}
+.pod{display:flex;flex-wrap:wrap;gap:10px}
+.pod div{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+.pod i{width:14px;height:14px;border-radius:50%;flex:none}
+.note{color:var(--mut);font-size:13.5px;margin:0 0 10px;max-width:90ch}
+.bk{display:flex;gap:26px;padding:8px 2px 26px;min-width:max-content}
+.col{display:flex;flex-direction:column;width:232px}
+.col h3{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:8px;letter-spacing:.02em}
+.ms{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:12px}
+.m{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;font-size:14px}
+.m.gap{background:transparent;border-style:dashed}
+.col:not(:last-child) .m::after{content:"";position:absolute;right:-14px;top:50%;width:13px;border-top:2px solid var(--line)}
+.col:not(:first-child) .ms>.m::before{content:"";position:absolute;left:-14px;top:50%;width:13px;border-top:2px solid var(--line)}
+.r{display:flex;gap:8px;padding:6px 10px;align-items:baseline}
+.r+.r{border-top:1px solid var(--line)}
+.r em{font-style:normal;color:var(--mut);font-size:12.5px;width:18px;text-align:right;flex:none}
+.r em:empty{display:none}
+.r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w span{font-weight:600}
+.w{box-shadow:inset 3px 0 0 var(--red)}
+.l{color:var(--mut)}
+.how{font-size:12.5px;color:var(--mut);padding:4px 10px 6px;border-top:1px dashed var(--line)}
+.fin{border-color:var(--gold);border-width:2px}
+.lab{font-size:12.5px;font-weight:600;color:var(--mut);margin:0 0 4px}
+.fbox{display:flex;flex-direction:column;justify-content:center;flex:1;gap:20px}
+.fbox .m::before{display:none}
+.extra{padding:0 0 20px}
+.extra h3{font-size:20px;font-weight:700;margin:16px 0 8px}
+.extra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px 18px;font-size:14px}
+.extra li{border-bottom:1px solid var(--line);padding:5px 0}
+.extra li small{color:var(--mut)}
+.sf{background:var(--hd);color:#f5f3f0;margin-top:10px;padding:28px 0}
+.sf h2{font-size:30px;font-weight:800}
+.sf p{margin:6px 0 0;color:#c9c6ce}
+.sf b{color:#fff}
+.med{padding:30px 0 10px}
+.med h2{font-size:30px;font-weight:800;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td:first-child{font-weight:600}
+footer{color:var(--mut);font-size:13px;padding:18px 0 40px}
+footer a{color:inherit}
+.pn{display:flex;justify-content:space-between;gap:12px;padding:20px 0 0;font-weight:600}
+.pn a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mut);font-weight:500}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav class="yrs" aria-label="Editions"><a class="home" href="index.html">All editions</a><a href="adcc-1998.html">1998</a><a href="adcc-1999.html">1999</a><a href="adcc-2000.html">2000</a><a href="adcc-2001.html" aria-current=page>2001</a><a href="adcc-2003.html">2003</a><a href="adcc-2005.html">2005</a><a href="adcc-2007.html">2007</a><a href="adcc-2009.html">2009</a><a href="adcc-2011.html">2011</a><a href="adcc-2013.html">2013</a><a href="adcc-2015.html">2015</a><a href="adcc-2017.html">2017</a><a href="adcc-2019.html">2019</a><a href="adcc-2022.html">2022</a><a href="adcc-2024.html">2024</a><a href="adcc-2026.html">2026</a></nav></div>
+  <div class="wrap">
+    <h1>ADCC 2001 World Championship</h1>
+    <p>Abu Dhabi, United Arab Emirates · 11 April 2001. Ricardo Arona won the absolute. Superfight: Mark Kerr def. Mario Sperry.</p>
+  </div>
+  <div class="wrap"><nav class="champs" id="tabs" aria-label="Divisions"></nav></div>
+</header>
+<main class="wrap">
+  <div class="top"><h2 id="dname"></h2><div class="pod" id="pod"></div></div>
+  <p class="note" id="dnote"></p>
+  <div class="scroll" id="bkwrap"><div class="bk" id="bk"></div></div>
+  <div class="extra" id="extra"></div>
+</main>
+<section class="sf"><div class="wrap">
+  <h2>Superfight</h2>
+  <p><b>Mark Kerr</b> def. Mario Sperry</p>
+</div></section>
+<section class="med wrap">
+  <h2>All podiums</h2>
+  <table class="stack" id="medt"><thead><tr><th>Division</th><th>Gold</th><th>Silver</th><th>Bronze</th></tr></thead><tbody></tbody></table>
+  <div class="pn"><a href="adcc-2000.html">← ADCC 2000</a><a href="adcc-2003.html">ADCC 2003 →</a></div>
+</section>
+<footer class="wrap">Match results from <a href="https://digitsu.com/events/2001-adcc-world-championship">Digitsu</a>; podiums and superfights cross-checked with <a href="https://en.wikipedia.org/wiki/ADCC_Submission_Fighting_World_Championship">Wikipedia</a>. Seeds were not recorded for this edition. Where the record is incomplete the gaps are shown as dashed boxes, and matches that could not be placed in the bracket are listed under it.</footer>
+<script>
+{
+// match: "seed|name|seed|name|method"  winner first
+const D=[
+{
+"id": "m66",
+"n": "Men −66 kg",
+"short": "−66 kg",
+"r": [
+[
+"|Royler Gracie||Martin Brown|",
+"|Mike Cardoso||Mitsuoki Hirai|",
+"|Robson Moura||Hiroyuki Abe|",
+"|Joe Gilbert||Fredson Paixão|",
+"|Baret Yoshida||Gustavo Dantas|Sub · Kneebar",
+"|Naoya Uematsu||Jean-Neol Charollais|",
+"|Alexandre Freitas||Yoshinori Konishi|",
+"|Takumo Yano||Konstantin Vrachez|"
+],
+[
+"|Royler Gracie||Mike Cardoso|",
+"|Robson Moura||Joe Gilbert|",
+"|Baret Yoshida||Naoya Uematsu|Sub · Triangle Choke",
+"|Alexandre Freitas||Takumo Yano|"
+],
+[
+"|Royler Gracie||Robson Moura|",
+"|Baret Yoshida||Alexandre Freitas|Sub · Kneebar"
+]
+],
+"f": "|Royler Gracie||Baret Yoshida|",
+"b": "|Robson Moura||Alexandre Freitas|",
+"pod": [
+"Royler Gracie",
+"Baret Yoshida",
+"Robson Moura"
+]
+},
+{
+"id": "m77",
+"n": "Men −77 kg",
+"short": "−77 kg",
+"r": [
+[
+"|Marcio Feitosa||Peter Angerer|",
+"|Fernado Vasconcelos||Kaoru Uno|",
+"|Rodrigo Gracie||Genki Sudo|",
+"|Gavin Kulper||Shuji Ikeda|",
+"|Matt Serra||Takanori Gomi|",
+"|Jean Jacques Machado||Serguei Onishuk|",
+"|Leonardo Santos||Leonardo Vieira|",
+"||||Not on record"
+],
+[
+"|Marcio Feitosa||Fernado Vasconcelos|",
+"|Rodrigo Gracie||Gavin Kulper|",
+"|Matt Serra||Jean Jacques Machado|",
+"|Leonardo Santos||Rodrigo Gracie|"
+],
+[
+"|Marcio Feitosa||Rodrigo Gracie|",
+"|Matt Serra||Leonardo Santos|"
+]
+],
+"f": "|Marcio Feitosa||Matt Serra|",
+"pod": [
+"Marcio Feitosa",
+"Matt Serra",
+"Leandro Silva"
+],
+"x": [
+"|Leonardo Santos||Tetsuji Kato|",
+"|Leonardo Vieira||Morris Clifoni|"
+],
+"note": "Dashed boxes are matches missing from the match record."
+},
+{
+"id": "m88",
+"n": "Men −88 kg",
+"short": "−88 kg",
+"r": [
+[
+"|Sanae Kikuta||Evan Tanner|",
+"|Chris Brown||Renzo Gracie|",
+"|Egan Inoue||Volodymyr Zharkov|",
+"|Ricardo Libório||Kiyoshi Tamura|",
+"|Saulo Ribeiro||Travis Lutter|",
+"|Richard Anderson||Kunihiko Obato|",
+"|António Schembri||Alexander 'Sasha' Savko|",
+"||||Not on record"
+],
+[
+"|Sanae Kikuta||Chris Brown|",
+"|Egan Inoue||Ricardo Libório|",
+"|Saulo Ribeiro||Richard Anderson|",
+"|António Schembri||Egan Inoue|"
+],
+[
+"|Sanae Kikuta||Egan Inoue|",
+"|Saulo Ribeiro||António Schembri|"
+]
+],
+"f": "|Sanae Kikuta||Saulo Ribeiro|",
+"pod": [
+"Sanae Kikuta",
+"Saulo Ribeiro",
+"Nino Schembri"
+],
+"x": [
+"|Alexander 'Sasha' Savko||Andreas Schmidt|",
+"|António Schembri||Akihiro Gono|"
+],
+"note": "Dashed boxes are matches missing from the match record."
+},
+{
+"id": "m99",
+"n": "Men −99 kg",
+"short": "−99 kg",
+"r": [
+[
+"|Ricardo Arona||Ruslan Mashurenko|",
+"|Renato Sobral||Hisashi Fujita|",
+"|Olav Einemo||Rigan Machado|",
+"|Rolles Gracie||Tsuyoshi Kosaka|",
+"|Ricardo Almeida||Alexandre Cacareco|",
+"||||Not on record",
+"|Dean Lister||Masutatsu Yano|",
+"||||Not on record"
+],
+[
+"|Ricardo Arona||Renato Sobral|",
+"|Olav Einemo||Rolles Gracie|",
+"|Ricardo Almeida||Yuri Stetsenko|",
+"|Dean Lister||M Yano|Sub · Rear Naked Choke"
+],
+[
+"|Ricardo Arona||Olav Einemo|",
+"|Ricardo Almeida||Dean Lister|Points"
+]
+],
+"f": "|Ricardo Arona||Ricardo Almeida|",
+"b": "|Alexandre Ferreira||Olav Einemo|",
+"pod": [
+"Ricardo Arona",
+"Ricardo Almeida",
+"Alexandre Ferreira"
+],
+"x": [
+"|Alexandre Ferreira||Chael Sonnen|",
+"|Alexandre Ferreira||Marc Laimon|",
+"|Chael Sonnen||Stephan Potvin|"
+],
+"note": "Dashed boxes are matches missing from the match record."
+},
+{
+"id": "p99",
+"n": "Men +99 kg",
+"short": "+99 kg",
+"r": [
+[
+"|Mark Robinson||Valeriy Yureskul|",
+"|Vitor Belfort||Hiroki Fukuda|",
+"|Ricco Rodriguez||Yoshiaki Yatsu|",
+"|Roger Neff||Anthony Perosh|",
+"|Jeff Monson||Alejandro Aspas|",
+"|Tom Erickson||Roberto Traven|",
+"|Sean Alvarez||Leonardo Castello Branco|",
+"|Márcio Cruz||Mike Van Arsdale|"
+],
+[
+"|Mark Robinson||Vitor Belfort|",
+"|Ricco Rodriguez||Roger Neff|",
+"|Jeff Monson||Tom Erickson|",
+"|Sean Alvarez||Márcio Cruz|"
+],
+[
+"|Mark Robinson||Ricco Rodriguez|",
+"|Jeff Monson||Sean Alvarez|"
+]
+],
+"f": "|Mark Robinson||Jeff Monson|",
+"b": "|Márcio Cruz||Ricco Rodriguez|",
+"pod": [
+"Mark Robinson",
+"Jeff Monson",
+"Márcio Cruz"
+]
+},
+{
+"id": "abs",
+"n": "Men absolute",
+"short": "Absolute",
+"r": [
+[
+"|Ricardo Arona||Roger Neff|",
+"|Saulo Ribeiro||Masutatsu Yano|",
+"|Vitor Belfort||Genki Sudo|",
+"|Ricco Rodriguez||Alexandre Ferreira|",
+"|Jean Jacques Machado||Tsuyoshi Kosaka|",
+"|Marcio Ribeiro Da Cruz||Roberto Traven|",
+"|Ricardo Almeida||Ruslan Mashurenko|",
+"|Mike Van Arsdale||Sean Alvarez|"
+],
+[
+"|Ricardo Arona||Saulo Ribeiro|",
+"|Vitor Belfort||Ricco Rodriguez|",
+"|Jean Jacques Machado||Márcio Cruz|",
+"|Ricardo Almeida||Mike Van Arsdale|"
+],
+[
+"|Ricardo Arona||Vitor Belfort|",
+"|Jean Jacques Machado||Ricardo Almeida|"
+]
+],
+"f": "|Ricardo Arona||Jean Jacques Machado|",
+"b": "|Vitor Belfort||Ricardo Almeida|",
+"pod": [
+"Ricardo Arona",
+"Jean Jacques Machado",
+"Vitor Belfort"
+]
+}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=s=>{const[a,b,c,d,e]=s.split("|");return{ws:a,w:b,ls:c,l:d,how:e}};
+const sd=s=>s==="x"?"":esc(s||"");
+const box=(s,cls="")=>{if(!s)return `<div class="m gap ${cls}"><div class="how">Not on record</div></div>`;const m=P(s);
+ if(!m.w&&!m.l)return `<div class="m gap ${cls}"><div class="r l"><span>—</span></div><div class="r l"><span>—</span></div><div class="how">${esc(m.how||"Not on record")}</div></div>`;
+ const dq=m.ws==="x";
+ return `<div class="m ${cls}"><div class="r ${dq?"l":"w"}"><em>${sd(m.ws)}</em><span>${esc(m.w||"—")}</span></div><div class="r l"><em>${sd(m.ls)}</em><span>${esc(m.l||"—")}</span></div><div class="how">${esc(m.how||"")}</div></div>`};
+const names=["Round of 128","Round of 64","Round of 32","Round of 16","Quarterfinals","Semifinals"];
+const pod=d=>d.pod||(d.f?[P(d.f).w,P(d.f).l,d.b?P(d.b).w:""]:["","",""]);
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=D.map(d=>`<button id="t-${d.id}" data-id="${d.id}" aria-pressed="false"><small>${esc(d.short)}</small><b>${esc(pod(d)[0]||"—")}</b></button>`).join("");
+function show(id){
+ const d=D.find(x=>x.id===id)||D[0];
+ for(const b of tabs.children)b.setAttribute("aria-pressed",b.dataset.id===d.id);
+ document.getElementById("dname").textContent=d.n;
+ const p=pod(d);
+ document.getElementById("pod").innerHTML=[["var(--gold)",p[0]],["var(--silver)",p[1]],["var(--bronze)",p[2]],["var(--bronze)",p[3]]].filter(x=>x[1]).map(([c,n])=>`<div><i style="background:${c}"></i>${esc(n)}</div>`).join("");
+ document.getElementById("dnote").textContent=d.note||"";
+ const off=names.length-d.r.length;
+ const medal=(d.f||d.b)?`<div class="col"><h3>Medal matches</h3><div class="fbox"><div><p class="lab">Final</p>${box(d.f,"fin")}</div>${d.b?`<div><p class="lab">Bronze</p>${box(d.b)}</div>`:""}</div></div>`:"";
+ document.getElementById("bk").innerHTML=d.r.map((rd,i)=>`<div class="col"><h3>${names[i+off]}</h3><div class="ms">${rd.map(s=>box(s)).join("")}</div></div>`).join("")+medal;
+ document.getElementById("bkwrap").hidden=!d.r.length&&!medal;
+ const li=s=>{const m=P(s);return `<li><b>${esc(m.w)}</b> def. ${esc(m.l)}${m.how?` <small>· ${esc(m.how)}</small>`:""}</li>`};
+ document.getElementById("extra").innerHTML=(d.pre&&d.pre.length?`<h3>Opening-round matches</h3><ul>${d.pre.map(li).join("")}</ul>`:"")+(d.x&&d.x.length?`<h3>Other recorded matches</h3><p class="note">On record for this division but their round is unknown.</p><ul>${d.x.map(li).join("")}</ul>`:"");
+ document.getElementById("bkwrap").scrollLeft=0;
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;location.hash=b.dataset.id});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+{const y=document.querySelector(".yrs [aria-current]");if(y)y.parentElement.scrollLeft=y.offsetLeft-y.parentElement.clientWidth/2;}
+document.querySelector("#medt tbody").innerHTML=D.map(d=>{const p=pod(d);return `<tr><td>${esc(d.n)}</td><td>${esc(p[0]||"")}</td><td>${esc(p[1]||"")}</td><td>${esc([p[2],p[3]].filter(Boolean).join(", "))}</td></tr>`}).join("");
+}
+</script>
+</body>
+</html>
