@@ -454,7 +454,7 @@ def build_year(year):
     sfs = [m for m in rows if m["st"] == "S"]
     return D, sfs
 
-YEAR_LINKS = lambda cur: '<a class="home" href="index.html">All editions</a>' + "".join(
+YEAR_LINKS = lambda cur: '<a class="home" href="index.html">Home</a>' + "".join(
     f'<a href="adcc-{y}.html"{" aria-current=page" if y == cur else ""}>{y}</a>' for y in YEARS)
 
 E = html.escape
@@ -537,18 +537,47 @@ def page_2026():
     src = src.replace("show(location.hash.slice(1));\n", 'show(location.hash.slice(1));\n{const y=document.querySelector(".yrs [aria-current]");if(y)y.parentElement.scrollLeft=y.offsetLeft-y.parentElement.clientWidth/2;}\n', 1)
     return src
 
-def index(all_d):
+def index(all_d, n_matches):
+    gold = lambda d: (d.get("pod") or [d["f"].split("|")[1] if d.get("f") else ""])[0]
     rows = []
     for y in YEARS:
         D = all_d[y]
         meta = meta_of(y) if y != 2026 else {"place": "Tauron Arena, Kraków, Poland", "dates": "12–13 September 2026"}
-        champs = []
-        for d in D:
-            g = (d.get("pod") or [d["f"].split("|")[1] if d.get("f") else ""])[0]
-            if g:
-                champs.append(f'<li><a href="adcc-{y}.html#{d["id"]}"><small>{E(d["short"])}</small>{E(g)}</a></li>')
+        champs = [f'<li><a href="adcc-{y}.html#{d["id"]}"><small>{E(d["short"])}</small>{E(gold(d))}</a></li>' for d in D if gold(d)]
         rows.append(f'<article><a class="yr" href="adcc-{y}.html"><b>{y}</b><span>{E(meta.get("place", ""))}<br>{E(meta.get("dates", ""))}</span></a><ul>{"".join(champs)}</ul></article>')
-    return INDEX.replace("__ROWS__", "\n".join(reversed(rows)))
+    # title leaderboard: division golds (weight + absolute) and superfights, names merged across spellings
+    people = []  # [display, weight, absolute, superfight, years]
+    def add(name, kind, y):
+        if not name:
+            return
+        for p in people:
+            if same(p[0], name):
+                p[kind] += 1; p[4].add(y); return
+        p = [name, 0, 0, 0, {y}]; p[kind] += 1; people.append(p)
+    for y in YEARS:
+        for d in all_d[y]:
+            add(gold(d), 2 if d["id"] in ("abs", "wabs") else 1, y)
+        for w, _ in superfights(y):
+            add(w, 3, y)
+    people.sort(key=lambda p: (-(p[1] + p[2] + p[3]), -p[2], min(p[4])))
+    top = people[:12]
+    mx = top[0][1] + top[0][2] + top[0][3]
+    bars = []
+    for p in top:
+        tot = p[1] + p[2] + p[3]
+        seg = "".join(f'<i class="{c}" style="width:{100 * n / mx:.2f}%"></i>' for c, n in (("wt", p[1]), ("ab", p[2]), ("sf", p[3])) if n)
+        parts = ", ".join(t for t in (f"{p[1]} weight" if p[1] else "", f"{p[2]} absolute" if p[2] else "", f"{p[3]} superfight" if p[3] else "") if t)
+        yrs = sorted(p[4])
+        span = f"{yrs[0]}" if len(yrs) == 1 else f"{yrs[0]}–{yrs[-1]}"
+        bars.append(f'<li><span class="nm">{E(p[0])}</span><span class="bar">{seg}</span><b>{tot}</b><small>{E(parts)} · {span}</small></li>')
+    latest = YEARS[-1]
+    lc = [f'<li><a href="adcc-{latest}.html#{d["id"]}"><small>{E(d["short"])}</small>{E(gold(d))}</a></li>' for d in all_d[latest] if gold(d)]
+    hosts = len({(meta_of(y).get("place") or "").split(",")[0].split("·")[-1].strip() for y in YEARS if y != 2026} | {"Kraków"})
+    stats = [(str(len(YEARS)), "editions"), (f"{YEARS[0]}–{YEARS[-1]}", "years covered"), (f"{n_matches:,}", "matches on record"), (str(hosts), "host cities")]
+    return (INDEX.replace("__ROWS__", "\n".join(reversed(rows))).replace("__YEARS__", YEAR_LINKS(None))
+            .replace("__LATEST__", "".join(lc)).replace("__LY__", str(latest))
+            .replace("__STATS__", "".join(f"<div><b>{E(a)}</b><span>{E(b_)}</span></div>" for a, b_ in stats))
+            .replace("__BARS__", "\n".join(bars)))
 
 INDEX = """<!DOCTYPE html>
 <html lang="en">
@@ -556,43 +585,94 @@ INDEX = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ADCC World Championship brackets</title>
-<meta name="claude:search" content="Index of every ADCC Submission Fighting World Championship from 1998 to 2026, with the champions of each division and links to full bracket pages for each edition. Looks like a sports results archive with a dark scoreboard header.">
+<meta name="claude:search" content="Home page of an archive of every ADCC Submission Fighting World Championship from 1998 to 2026: the latest champions, a leaderboard of the most ADCC titles, and every edition with its champions, each linking to full bracket pages. Looks like a sports results archive with a dark scoreboard header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#111113);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#141416,#f1efec);--mut:light-dark(#6a6870,#9c99a3);--line:light-dark(#d6d2cc,#34343b);--red:#d7263d;--hd:#141416}
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#111113);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#141416,#f1efec);--mut:light-dark(#6a6870,#9c99a3);--line:light-dark(#d6d2cc,#34343b);--red:#d7263d;--gold:#d4a72c;--hd:#141416}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0;font-size:clamp(36px,6vw,58px);font-weight:800}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,72px);font-weight:800}
+h2{font-size:clamp(28px,4vw,38px);font-weight:800;margin-bottom:14px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-header{background:var(--hd);color:#f5f3f0;padding:34px 0 26px;border-bottom:6px solid var(--red)}
-header p{margin:8px 0 0;color:#b9b6bf;max-width:70ch}
-main{padding:18px 0 40px}
+.yrs{display:flex;gap:2px;overflow-x:auto;padding:10px 0 0;scrollbar-width:thin}
+.yrs a{flex:none;color:#9c99a3;text-decoration:none;font:700 16px "Barlow Condensed",sans-serif;padding:8px 10px;min-height:40px;display:flex;align-items:center;border-radius:4px}
+.yrs a:hover{background:#24242a;color:#fff}
+.yrs a.home{background:var(--red);color:#fff}
+header{background:var(--hd);color:#f5f3f0;border-bottom:6px solid var(--red);padding-bottom:30px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 40px;align-items:end;padding-top:26px}
+header p{margin:10px 0 0;color:#b9b6bf;max-width:56ch;font-size:16px}
+.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:6px}
+.cta:hover{background:#b81e33}
+.latest h3{font:700 15px Inter,sans-serif;color:#9c99a3;margin:0 0 8px}
+.latest ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:#2c2c33;border:1px solid #2c2c33}
+.latest a{display:block;background:var(--hd);color:#f5f3f0;text-decoration:none;padding:10px 12px;min-height:44px}
+.latest a:hover{background:#24242a}
+.latest small{display:block;color:#9c99a3;font-size:12.5px}
+.latest a{font:700 19px/1.15 "Barlow Condensed",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 0}
+.stats div{background:var(--card);padding:14px 16px}
+.stats b{display:block;font:800 clamp(26px,4vw,40px)/1 "Barlow Condensed",sans-serif}
+.stats span{color:var(--mut);font-size:13.5px}
+section{padding:34px 0 0}
+.lead{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lead li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 34px;grid-template-areas:"nm bar n" "nm sm sm";column-gap:12px;align-items:center}
+.lead .nm{grid-area:nm;font-weight:600}
+.lead .bar{grid-area:bar;display:flex;height:16px;background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.lead i{display:block;height:100%}
+.lead .wt{background:var(--gold)}.lead .ab{background:var(--red)}.lead .sf{background:light-dark(#141416,#f1efec)}
+.lead b{grid-area:n;font:800 22px/1 "Barlow Condensed",sans-serif;text-align:right}
+.lead small{grid-area:sm;color:var(--mut);font-size:12.5px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:13px;margin:0 0 14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
 .yr{color:inherit;text-decoration:none;display:flex;flex-direction:column}
 .yr b{font:800 44px/1 "Barlow Condensed",sans-serif}
 .yr:hover b{color:var(--red)}
 .yr span{color:var(--mut);font-size:13.5px;margin-top:4px}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
-li a{display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
-li a:hover{border-color:var(--red)}
-li small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
-footer{color:var(--mut);font-size:13px;padding:0 0 40px}
+article ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+article li a{display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
+article li a:hover{border-color:var(--red)}
+article li small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+footer{color:var(--mut);font-size:13px;padding:24px 0 40px}
 footer a{color:inherit}
-@media(max-width:600px){article{grid-template-columns:1fr}.yr{flex-direction:row;align-items:baseline;gap:12px}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){article{grid-template-columns:1fr}.yr{flex-direction:row;align-items:baseline;gap:12px}.lead li{grid-template-columns:minmax(0,1fr) 34px;grid-template-areas:"nm n" "bar bar" "sm sm";row-gap:4px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>ADCC World Championship brackets</h1>
-  <p>Every edition of the ADCC Submission Fighting World Championship, 1998 to 2026. Pick a year for full brackets, or a champion to jump to their division.</p>
-</div></header>
+<header>
+  <div class="wrap"><nav class="yrs" aria-label="Editions">__YEARS__</nav></div>
+  <div class="wrap hero">
+    <div>
+      <h1>ADCC World Championship</h1>
+      <p>Brackets, podiums and superfights from every edition of the world's most prestigious submission grappling event, 1998 to __LY__.</p>
+      <a class="cta" href="adcc-__LY__.html">Open the __LY__ brackets</a>
+    </div>
+    <div class="latest">
+      <h3>__LY__ champions</h3>
+      <ul>__LATEST__</ul>
+    </div>
+  </div>
+</header>
 <main class="wrap">
+  <div class="stats">__STATS__</div>
+  <section>
+    <h2>Most ADCC titles</h2>
+    <p class="key"><span><i style="background:var(--gold)"></i>Weight class</span><span><i style="background:var(--red)"></i>Absolute</span><span><i style="background:light-dark(#141416,#f1efec)"></i>Superfight</span></p>
+    <ol class="lead">
+__BARS__
+    </ol>
+  </section>
+  <section>
+    <h2>Every edition</h2>
 __ROWS__
+  </section>
 </main>
-<footer class="wrap">Match results from <a href="https://digitsu.com/events">Digitsu</a> (2026 from FloGrappling and BJJ Doc); podiums cross-checked with <a href="https://en.wikipedia.org/wiki/ADCC_Submission_Fighting_World_Championship">Wikipedia</a>.</footer>
+<footer class="wrap">Match results from <a href="https://digitsu.com/events">Digitsu</a> (2026 from FloGrappling and BJJ Doc); podiums, superfights and title counts cross-checked with <a href="https://en.wikipedia.org/wiki/ADCC_Submission_Fighting_World_Championship">Wikipedia</a>. Older editions are incomplete.</footer>
 </body>
 </html>
 """
@@ -615,7 +695,9 @@ def main():
         (SITE / f"adcc-{y}.html").write_text(page(y, D, sfs), encoding="utf-8")
         nm = sum(len([s for s in r if "Not on record" not in s]) for d in D for r in d["r"])
         print(y, "divisions", len(D), "bracket matches", nm, "extras", sum(len(d.get("x", [])) for d in D))
-    (SITE / "index.html").write_text(index(all_d), encoding="utf-8")
+    n = sum(len(load(y)) for y in YEARS if y != 2026)
+    n += len(re.findall(r'"(?:\d+|x)\|[^"|]+\|(?:\d+|x)\|', (ROOT.parent / "ADCC 2026 brackets.html").read_text(encoding="utf-8")))
+    (SITE / "index.html").write_text(index(all_d, n), encoding="utf-8")
     print("\n".join(LOG))
 
 if __name__ == "__main__":
