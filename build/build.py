@@ -545,7 +545,7 @@ def index(all_d, n_matches):
         meta = meta_of(y) if y != 2026 else {"place": "Tauron Arena, Kraków, Poland", "dates": "12–13 September 2026"}
         champs = [f'<li><a href="adcc-{y}.html#{d["id"]}"><small>{E(d["short"])}</small>{E(gold(d))}</a></li>' for d in D if gold(d)]
         rows.append(f'<article><a class="yr" href="adcc-{y}.html"><b>{y}</b><span>{E(meta.get("place", ""))}<br>{E(meta.get("dates", ""))}</span></a><ul>{"".join(champs)}</ul></article>')
-    # title leaderboard: division golds (weight + absolute) and superfights, names merged across spellings
+    # title leaderboard: division golds (weight + absolute), names merged across spellings
     people = []  # [display, weight, absolute, superfight, years]
     def add(name, kind, y):
         if not name:
@@ -557,8 +557,6 @@ def index(all_d, n_matches):
     for y in YEARS:
         for d in all_d[y]:
             add(gold(d), 2 if d["id"] in ("abs", "wabs") else 1, y)
-        for w, _ in superfights(y):
-            add(w, 3, y)
     people.sort(key=lambda p: (-(p[1] + p[2] + p[3]), -p[2], min(p[4])))
     top = people[:12]
     mx = top[0][1] + top[0][2] + top[0][3]
@@ -662,7 +660,7 @@ footer a{color:inherit}
   <div class="stats">__STATS__</div>
   <section>
     <h2>Most ADCC titles</h2>
-    <p class="key"><span><i style="background:var(--gold)"></i>Weight class</span><span><i style="background:var(--red)"></i>Absolute</span><span><i style="background:light-dark(#141416,#f1efec)"></i>Superfight</span></p>
+    <p class="key"><span><i style="background:var(--gold)"></i>Weight class</span><span><i style="background:var(--red)"></i>Absolute</span></p>
     <ol class="lead">
 __BARS__
     </ol>
